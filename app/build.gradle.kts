@@ -2,6 +2,7 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.newrelic.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
@@ -40,6 +41,17 @@ android {
             "HF_KEY_SECRET",
             quotedBuildConfig(localSecrets.getProperty("HF_KEY_SECRET", "")),
         )
+        buildConfigField("String", "NEW_RELIC_APP_TOKEN", quotedBuildConfig(""))
+    }
+
+    buildTypes {
+        getByName("debug") {
+            buildConfigField(
+                "String",
+                "NEW_RELIC_APP_TOKEN",
+                quotedBuildConfig(localSecrets.getProperty("NEW_RELIC_APP_TOKEN", "")),
+            )
+        }
     }
 
     buildFeatures {
@@ -58,11 +70,17 @@ android {
 
 }
 
+newrelic {
+    excludeVariantInstrumentation("release")
+    logInstrumentationEnabled.set(false)
+}
+
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
+    implementation(libs.newrelic.android.agent)
     val composeBom = platform(libs.compose.bom)
     implementation(composeBom)
     androidTestImplementation(composeBom)

@@ -20,6 +20,12 @@ Drafts and conversation history are stored locally. Media is uploaded and genera
 
 The app can run without credentials, but generation requests will fail authentication. Keep your secrets file out of version control. Do not distribute an APK built with your own API keys: values embedded in an APK can be extracted.
 
+### Remote debug network diagnostics
+
+To inspect network calls from a tester's debug build, create an Android mobile app in [New Relic](https://docs.newrelic.com/docs/mobile-monitoring/new-relic-mobile-android/install-configure/install-android-agent-gradle/) and set `NEW_RELIC_APP_TOKEN` in `app/secrets/secrets.properties` to its mobile application token. Leave it blank to run without remote diagnostics. Release builds do not start New Relic and do not embed the token.
+
+Once the tester opens the debug app and makes a call, view it under **Mobile → your app → Network → HTTP requests** in New Relic. The agent reports URLs without query parameters, status codes, timing, network failures, and up to 2 KB of response body for HTTP errors. It does not capture request bodies. A failed response may contain private information, so use test data you are comfortable sending to New Relic. Android Logcat output is not forwarded. Background reporting is enabled after the app launches; a recovery worker started in a fresh process before the Activity opens may not be captured.
+
 ## Pricing information
 
 The provider does not currently offer an API for live model rates. Starting prices shown in the app are manually maintained, may be outdated, and are informational only. Check current pricing in your provider account before submitting a billable request.

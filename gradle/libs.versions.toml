@@ -1,6 +1,7 @@
 [versions]
 agp = "9.4.0"
 kotlin = "2.2.10"
+newrelic = "7.8.3"
 ksp = "2.3.6"
 hilt = "2.59.2"
 compose-bom = "2026.09.00"
@@ -27,12 +28,14 @@ espresso = "3.7.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+newrelic-android = { id = "com.newrelic.agent.android", version.ref = "newrelic" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 
 [libraries]
+newrelic-android-agent = { module = "com.newrelic.agent.android:android-agent", version.ref = "newrelic" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
