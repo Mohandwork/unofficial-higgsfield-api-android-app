@@ -11,12 +11,16 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.promptstudio.app.R
+import com.promptstudio.app.core.database.ConversationSummary
 import com.promptstudio.app.core.model.CreativeBrief
 import com.promptstudio.app.core.model.GenerationDraft
 import com.promptstudio.app.core.model.GenerationOutput
 import com.promptstudio.app.core.model.GenerationRecord
 import com.promptstudio.app.core.model.GenerationStatus
 import com.promptstudio.app.core.model.MediaKind
+import com.promptstudio.app.core.model.MediaRole
+import com.promptstudio.app.core.model.WorkflowCatalog
+import com.promptstudio.app.core.model.WorkflowRegistry
 import com.promptstudio.app.ui.theme.PromptStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -64,9 +68,14 @@ class ConversationInteractionsTest {
     fun chatRowRenamesAndSwipeRequestsRemovalOfThatChat() {
         val events = mutableListOf<ConversationUiEvent>()
         val removals = mutableListOf<String>()
-        val older = ConversationSummary("image-older", MediaKind.IMAGE, "Older chat", System.currentTimeMillis())
+        val older = ConversationSummary(
+            "image-older",
+            MediaKind.IMAGE,
+            "Older chat",
+            System.currentTimeMillis()
+        )
         compose.setContent {
-            HiggsfieldTheme {
+            PromptStudioTheme {
                 ConversationRail(
                     state = ConversationUiState(chat = ChatUiState(
                         mediaKind = MediaKind.IMAGE,
@@ -98,7 +107,7 @@ class ConversationInteractionsTest {
         val events = mutableListOf<ConversationUiEvent>()
         val workflows = WorkflowRegistry.forKind(MediaKind.VIDEO)
         compose.setContent {
-            HiggsfieldTheme {
+            PromptStudioTheme {
                 ConversationHeader(
                     state = ConversationUiState(
                         chat = ChatUiState(mediaKind = MediaKind.VIDEO),
@@ -127,7 +136,7 @@ class ConversationInteractionsTest {
     fun composerShowsTypeAndModelSpecificReferenceCounts() {
         val workflow = WorkflowRegistry.find(WorkflowCatalog.SEEDANCE_2_REFERENCE.id)!!
         compose.setContent {
-            HiggsfieldTheme {
+            PromptStudioTheme {
                 ComposerDock(
                     state = ConversationUiState(composer = ComposerUiState(
                         selectedWorkflow = workflow,
